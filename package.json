@@ -1,11 +1,14 @@
 {
-    "name": "swe-here",
-    "private": true,
-    "scripts": {
-        "dev": "wrangler dev",
-        "deploy": "wrangler deploy"
-    },
-    "devDependencies": {
-        "wrangler": "latest"
-    }
+  "name": "swe-here",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "void": "^0.10.13",
+    "wrangler": "latest",
+    "vite": "^8.0.10"
+  }
 }

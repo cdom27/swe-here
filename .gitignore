@@ -3,3 +3,9 @@ node_modules/
 .dev.vars
 
 .DS_STORE
+node_modules
+dist
+.void
+.wrangler
+*.tsbuildinfo
+.DS_Store
