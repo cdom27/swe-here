@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+@theme {
+    --color-paper-25: #ffffff;
+    --color-paper-50: #fffdfc;
+    --color-paper-100: #fbfaf7;
+    --color-paper-200: #f8f6f2;
+    --color-paper-300: #f2efe8;
+    --color-paper-400: #f0eee8;
+    --color-paper-500: #eae6de;
+    --color-paper-600: #e5e0d7;
+    --color-paper-700: #dcd7ce;
+    --color-paper-75: #fffdf9;
+    --color-paper-450: #ece8df;
+    --color-paper-550: #e8e5de;
+    --color-paper-575: #e6e3dc;
+    --color-paper-625: #e5e2db;
+    --color-paper-650: #e0ddd6;
+    --color-paper-725: #d7d3cb;
+
+    --color-stone-50: #f2f3f1;
+    --color-stone-100: #e4e1da;
+    --color-stone-200: #dcd9d2;
+    --color-stone-300: #b8b8b8;
+    --color-stone-400: #a8a8a3;
+    --color-stone-500: #85817a;
+    --color-stone-600: #77736c;
+    --color-stone-700: #5e5a54;
+    --color-stone-800: #4d4944;
+    --color-stone-900: #383632;
+    --color-stone-950: #24221f;
+    --color-stone-350: #b5b5b0;
+    --color-stone-360: #aaa69f;
+    --color-stone-375: #b1ada5;
+    --color-stone-425: #9a968f;
+    --color-stone-450: #8d8982;
+    --color-stone-475: #8c8881;
+    --color-stone-525: #79756e;
+    --color-stone-550: #79746c;
+    --color-stone-575: #77736b;
+    --color-stone-625: #716d66;
+    --color-stone-650: #77726a;
+    --color-stone-660: #666666;
+    --color-stone-675: #555550;
+    --color-stone-725: #504d47;
+    --color-stone-750: #4d4a45;
+    --color-stone-775: #454545;
+    --color-stone-825: #45433f;
+    --color-stone-850: #3f3c37;
+    --color-stone-875: #302e2a;
+    --color-stone-920: #292825;
+    --color-stone-925: #272623;
+    --color-stone-930: #252421;
+    --color-stone-935: #242321;
+    --color-stone-975: #22211e;
+
+    --color-blue-50: #f0f3f5;
+    --color-blue-100: #e9eff4;
+    --color-blue-500: #777985;
+    --color-blue-600: #697887;
+
+    --color-plum-100: #f0ecf4;
+    --color-plum-200: #e4ddeb;
+    --color-plum-700: #625a6a;
+}
