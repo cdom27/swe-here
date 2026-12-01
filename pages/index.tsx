@@ -1,11 +1,13 @@
 import type { Props } from "./index.server";
+import "../global.css";
 
 export default function HomePage({ messages }: Props) {
   return (
     <main>
-      <h1>Welcome to Void</h1>
+      <h1 className="text-7xl">Welcome to Void</h1>
       <p>
-        This starter is running in Pages mode. The list below is loaded from your database in
+        This starter is running in Pages mode. The list below is loaded from
+        your database in
         <code> pages/index.server.ts</code>.
       </p>
       <p>
@@ -13,7 +15,8 @@ export default function HomePage({ messages }: Props) {
       </p>
       {messages.length === 0 ? (
         <p>
-          No messages yet. Run <code>void db seed</code> to load the sample row from
+          No messages yet. Run <code>void db seed</code> to load the sample row
+          from
           <code> db/seed.ts</code>.
         </p>
       ) : (
