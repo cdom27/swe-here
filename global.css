@@ -75,4 +75,6 @@
 
 body {
     font-family: var(--font-sans);
+    background-color: var(--color-paper-100);
+    color: var(--color-stone-950);
 }
