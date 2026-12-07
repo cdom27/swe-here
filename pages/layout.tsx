@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import Header from "../src/components/navigation/header";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -7,15 +8,9 @@ interface AppLayoutProps {
 function AppLayout({ children }: AppLayoutProps) {
   return (
     <>
-      <header className="flex flex-row justify-between">
-        <a href="/">swe here</a>
+      <Header />
 
-        <nav>
-          <a href="/about">about</a>
-        </nav>
-      </header>
-
-      <main>{children}</main>
+      <main className="min-h-screen scroll-smooth">{children}</main>
 
       <footer>
         <p>&copy; {new Date().getFullYear()} swe here</p>

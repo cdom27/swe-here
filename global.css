@@ -1,6 +1,15 @@
 @import "tailwindcss";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
 
 @theme {
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono:
+        "Paper Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+
     --color-paper-25: #ffffff;
     --color-paper-50: #fffdfc;
     --color-paper-100: #fbfaf7;
@@ -62,4 +71,8 @@
     --color-plum-100: #f0ecf4;
     --color-plum-200: #e4ddeb;
     --color-plum-700: #625a6a;
+}
+
+body {
+    font-family: var(--font-sans);
 }
