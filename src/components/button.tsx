@@ -1,5 +1,5 @@
 import { ButtonHTMLAttributes } from "react";
-import { sizeVariants, variantStyles } from "../lib/button-variants";
+import { sizeVariants, variantStyles } from "../lib/link-button-variants";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: keyof typeof variantStyles;
