@@ -163,7 +163,7 @@ function Header() {
         id="mobile-menu"
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
-        className={`fixed inset-x-0 bottom-0 top-14 z-10 flex flex-col bg-paper-100 transition-opacity duration-150 lg:hidden ${isMenuOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"}`}
+        className={`fixed inset-x-0 bottom-0 top-14 z-10 flex flex-col bg-paper-100 transition-[opacity,visibility] duration-150 motion-reduce:transition-none lg:hidden ${isMenuOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"}`}
       >
         <nav
           aria-label="Mobile navigation"
