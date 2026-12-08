@@ -35,21 +35,84 @@ function Header() {
   return (
     <header>
       {/*desktop*/}
-      <div className="hidden lg:flex flex-row justify-between p-4 lg:px-12 lg:py-6">
-        <a href="/">swe.here</a>
-        <nav aria-label="Primary navigation">
-          <ul className="flex flex-row gap-3">
+      <div className="hidden lg:flex flex-row justify-between items-center p-4 sm:py-6 sm:px-12 xl:px-18 2xl:px-24">
+        <Link href="/" variant="ghost" size="large">
+          swe.here
+        </Link>
+
+        <nav
+          aria-label="Primary navigation"
+          className="flex items-center gap-10"
+        >
+          <ul className="flex flex-row">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   target={link.isExternal ? "_blank" : "_self"}
                   rel={link.isExternal ? "noopener noreferrer" : undefined}
+                  variant="underline"
+                  size="large"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
+          </ul>
+
+          <ul className="flex flex-row items-center gap-2">
+            <li className="sm:col-span-2">
+              <Link
+                href="/sign-up"
+                onClick={closeMenu}
+                className="group w-full justify-normal"
+                variant="secondary"
+              >
+                <span className="mr-auto">Create an account</span>
+
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="68"
+                  height="68"
+                  viewBox="0 0.563 12.75 12.75"
+                  className="size-3 stroke-stone-475 group-hover:stroke-stone-975 group-hover:translate-x-1.5 transition-all duration-150"
+                >
+                  <path
+                    d="M-0.6 6.597H11.793M5.597 12.793L11.793 6.597 5.597 0.4"
+                    transform="translate(0.75 0.75) scale(0.938)"
+                    fill="none"
+                  />
+                </svg>
+              </Link>
+            </li>
+
+            <li>
+              <Link
+                href="/sign-in"
+                onClick={closeMenu}
+                className="group w-full justify-normal"
+              >
+                <span className="mr-auto">Sign in</span>
+
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="68"
+                  height="68"
+                  viewBox="0 0.563 12.75 12.75"
+                  className="size-3 stroke-paper-100 group-hover:stroke-stone-100 group-hover:translate-x-1.5 transition-all duration-150"
+                >
+                  <path
+                    d="M-0.6 6.597H11.793M5.597 12.793L11.793 6.597 5.597 0.4"
+                    transform="translate(0.75 0.75) scale(0.938)"
+                    fill="none"
+                  />
+                </svg>
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
@@ -148,18 +211,17 @@ function Header() {
           </ul>
         </nav>
 
-        <div className="sticky bottom-0 shrink-0 border-t border-paper-550 bg-paper-100 px-4 pb-4">
+        <div className="sticky bottom-0 shrink-0 border-t border-paper-550 bg-paper-100 p-4">
           <nav aria-label="Account navigation">
-            <ul>
-              <li>
-                <a
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <li className="sm:col-span-2">
+                <Link
                   href="/sign-up"
                   onClick={closeMenu}
-                  className="group flex flex-row justify-center gap-2.5 items-center py-4 pr-2"
+                  className="group w-full justify-normal"
+                  variant="secondary"
                 >
-                  <span className="text-sm underline underline-offset-4 decoration-paper-100 group-hover:decoration-stone-975 transition-colors duration-150">
-                    Create an account
-                  </span>
+                  <span className="mr-auto">Create an account</span>
 
                   <svg
                     aria-hidden="true"
@@ -176,8 +238,9 @@ function Header() {
                       fill="none"
                     />
                   </svg>
-                </a>
+                </Link>
               </li>
+
               <li>
                 <Link
                   href="/sign-in"
