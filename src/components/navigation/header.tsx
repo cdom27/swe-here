@@ -42,9 +42,9 @@ function Header() {
     <header>
       {/*desktop*/}
       <div className="hidden lg:flex flex-row justify-between items-center p-4 sm:py-6 sm:px-12 xl:px-18 2xl:px-24">
-        <Link href="/" variant="ghost" size="large">
+        <a href="/" className="font-semibold">
           swe.here
-        </Link>
+        </a>
 
         <nav
           aria-label="Primary navigation"
@@ -129,7 +129,9 @@ function Header() {
 
       {/*mobile header*/}
       <div className="flex flex-row items-center justify-between lg:hidden p-4">
-        <a href="/">swe.here</a>
+        <a href="/" className="font-semibold">
+          swe.here
+        </a>
 
         <button
           type="button"
