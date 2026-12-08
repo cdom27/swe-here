@@ -48,7 +48,7 @@ function Header() {
 
         <nav
           aria-label="Primary navigation"
-          className="flex items-center gap-10"
+          className="flex items-center gap-4"
         >
           <ul className="flex flex-row">
             {navLinks.map((link) => (
@@ -70,7 +70,7 @@ function Header() {
             ))}
           </ul>
 
-          <ul className="flex flex-row items-center gap-2">
+          <ul className="flex flex-row items-center gap-4">
             <li className="sm:col-span-2">
               <Link
                 href="/sign-up"
