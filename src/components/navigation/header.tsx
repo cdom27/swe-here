@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "@void/react";
 import { navLinks } from "../../config/navigation";
 import Link from "../link";
 
@@ -11,6 +12,7 @@ const menuLinkDelayClasses = [
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { path } = useRouter();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -32,6 +34,10 @@ function Header() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen]);
 
+  const isActiveRoute = (href: string) =>
+    !href.startsWith("http") &&
+    (path === href || (href !== "/" && path.startsWith(`${href}/`)));
+
   return (
     <header>
       {/*desktop*/}
@@ -51,6 +57,10 @@ function Header() {
                   href={link.href}
                   target={link.isExternal ? "_blank" : "_self"}
                   rel={link.isExternal ? "noopener noreferrer" : undefined}
+                  aria-current={isActiveRoute(link.href) ? "page" : undefined}
+                  className={
+                    isActiveRoute(link.href) ? "text-stone-800 font-medium" : ""
+                  }
                   variant="underline"
                   size="large"
                 >
@@ -155,7 +165,7 @@ function Header() {
       >
         <nav
           aria-label="Mobile navigation"
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-paper-550 px-4"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-paper-550"
         >
           <ul>
             {navLinks.map((link, index) => (
@@ -165,8 +175,10 @@ function Header() {
                   href={link.href}
                   target={link.isExternal ? "_blank" : "_self"}
                   rel={link.isExternal ? "noopener noreferrer" : undefined}
+                  aria-current={isActiveRoute(link.href) ? "page" : undefined}
+                  data-active={isActiveRoute(link.href) ? "true" : undefined}
                   onClick={closeMenu}
-                  className={`group flex flex-row items-center justify-between border-b border-paper-550 py-4 pr-2 opacity-0 transition-[opacity,transform] duration-300 hover:border-paper-725 motion-reduce:delay-0 motion-reduce:transition-none ${isMenuOpen ? `translate-y-0 opacity-100 ${menuLinkDelayClasses[index] ?? "delay-700"}` : "translate-y-2 opacity-0 delay-0"}`}
+                  className={`group flex flex-row items-center justify-between border-b border-paper-550 py-4 pl-4 pr-6 opacity-0 transition-[opacity,transform] duration-300 hover:border-paper-725 motion-reduce:delay-0 motion-reduce:transition-none ${isMenuOpen ? `translate-y-0 opacity-100 ${menuLinkDelayClasses[index] ?? "delay-700"}` : "translate-y-2 opacity-0 delay-0"} ${isActiveRoute(link.href) ? "bg-paper-300" : ""}`}
                 >
                   <span className="text-xl transition-transform duration-150 group-hover:translate-x-1.5">
                     {link.label}
