@@ -10,10 +10,11 @@ export const Link = ({
   className = "",
   variant = "primary",
   size = "base",
+  children,
   ...props
 }: LinkProps) => {
   const baseStyles =
-    "inline-flex items-center justify-center rounded-full gap-1.5 hover:cursor-pointer transition-all duration-150";
+    "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full transition-all duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-950";
 
   const classes = [
     baseStyles,
@@ -26,7 +27,7 @@ export const Link = ({
 
   return (
     <a {...props} className={classes}>
-      {props.children}
+      {children}
     </a>
   );
 };

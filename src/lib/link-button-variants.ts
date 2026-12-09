@@ -1,8 +1,10 @@
 export const variantStyles: Record<string, string> = {
-  primary: "bg-stone-950 text-paper-25 hover:bg-stone-920 active:bg-stone-900",
-  secondary: "bg-paper-400 hover:bg-paper-450 active:bg-paper-300",
+  primary:
+    "bg-stone-950 text-paper-25 hover:bg-stone-920 focus-visible:bg-stone-920 active:bg-stone-900",
+  secondary:
+    "bg-paper-400 hover:bg-paper-450 focus-visible:bg-paper-450 active:bg-paper-300",
   underline:
-    "bg-none hover:underline underline-offset-4 decoration-inherit text-stone-500 hover:text-stone-950",
+    "bg-none text-stone-500 decoration-inherit underline-offset-4 hover:text-stone-950 hover:underline focus-visible:text-stone-950 focus-visible:underline",
   ghost: "bg-none",
 };
 

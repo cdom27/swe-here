@@ -15,17 +15,21 @@ function HomePage() {
         </div>
       </section>
 
-      <img
-        src="/images/hero.webp"
-        alt="blue and purple pastel-colored waveform with dithered filter"
-        className="h-30"
-      />
+      <img src="/images/hero.webp" alt="" className="h-30" />
 
-      <section className="px-4">
-        <form className="flex flex-col gap-2">
+      <section aria-labelledby="job-search-heading" className="px-4">
+        <h2 id="job-search-heading" className="sr-only">
+          Search software engineering jobs
+        </h2>
+
+        <form
+          aria-labelledby="job-search-heading"
+          className="flex flex-col gap-2"
+        >
           <Field htmlFor="roles-and-keywords" label="JOB TITLES AND KEYWORDS">
             <Input
               id="roles-and-keywords"
+              name="keywords"
               type="text"
               placeholder="e.g. Software Engineer, Design Engineer, Backend Software Engineer..."
             />
@@ -34,6 +38,7 @@ function HomePage() {
           <Field htmlFor="location" label="LOCATION PREFERENCES">
             <Input
               id="location"
+              name="location"
               type="text"
               placeholder="Anywhere, or remote"
             />
@@ -47,7 +52,9 @@ function HomePage() {
               width="128"
               height="128"
               viewBox="0 0 24 24"
-              className="size-3 stroke-paper-100 group-hover:stroke-stone-100 group-hover:-translate-x-1.5 transition-all duration-150"
+              aria-hidden="true"
+              focusable="false"
+              className="size-3 stroke-paper-100 transition-all duration-150 motion-reduce:transition-none group-hover:stroke-stone-100 group-hover:-translate-x-1.5"
             >
               <g transform="translate(0.75 0.75) scale(0.938)">
                 <g transform="translate(12, 12) rotate(0) scale(-1, 1) translate(-12, -12)">

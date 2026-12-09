@@ -57,6 +57,11 @@ function Header() {
                   href={link.href}
                   target={link.isExternal ? "_blank" : "_self"}
                   rel={link.isExternal ? "noopener noreferrer" : undefined}
+                  aria-label={
+                    link.isExternal
+                      ? `${link.label} (opens in a new tab)`
+                      : undefined
+                  }
                   aria-current={isActiveRoute(link.href) ? "page" : undefined}
                   className={
                     isActiveRoute(link.href) ? "text-stone-800 font-medium" : ""
@@ -87,7 +92,7 @@ function Header() {
                   width="68"
                   height="68"
                   viewBox="0 0.563 12.75 12.75"
-                  className="size-3 stroke-stone-475 group-hover:stroke-stone-975 group-hover:translate-x-1.5 transition-all duration-150"
+                  className="size-3 stroke-stone-475 transition-all duration-150 motion-reduce:transition-none group-hover:stroke-stone-975 group-hover:translate-x-1.5"
                 >
                   <path
                     d="M-0.6 6.597H11.793M5.597 12.793L11.793 6.597 5.597 0.4"
@@ -113,7 +118,7 @@ function Header() {
                   width="68"
                   height="68"
                   viewBox="0 0.563 12.75 12.75"
-                  className="size-3 stroke-paper-100 group-hover:stroke-stone-100 group-hover:translate-x-1.5 transition-all duration-150"
+                  className="size-3 stroke-paper-100 transition-all duration-150 motion-reduce:transition-none group-hover:stroke-stone-100 group-hover:translate-x-1.5"
                 >
                   <path
                     d="M-0.6 6.597H11.793M5.597 12.793L11.793 6.597 5.597 0.4"
@@ -142,17 +147,17 @@ function Header() {
           aria-expanded={isMenuOpen}
           onClick={() => (isMenuOpen ? closeMenu() : setIsMenuOpen(true))}
           ref={menuButtonRef}
-          className="group flex min-h-7 items-center gap-1.75 hover:cursor-pointer"
+          className="group flex min-h-7 cursor-pointer items-center gap-1.75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-950"
         >
           <div
             aria-hidden="true"
-            className="relative h-2 w-5 shrink-0 transition-[width] duration-150 group-active:w-4.5 group-hover:w-5.5"
+            className="relative h-2 w-5 shrink-0 transition-[width] duration-150 motion-reduce:transition-none group-active:w-4.5 group-hover:w-5.5"
           >
             <span
-              className={`absolute left-0 top-1/2 h-px w-full bg-stone-825 transition-transform duration-150 ${isMenuOpen ? "translate-y-0" : "-translate-y-0.75"}`}
+              className={`absolute left-0 top-1/2 h-px w-full bg-stone-825 transition-transform duration-150 motion-reduce:transition-none ${isMenuOpen ? "translate-y-0" : "-translate-y-0.75"}`}
             />
             <span
-              className={`absolute left-0 top-1/2 h-px w-full bg-stone-825 transition-transform duration-150 ${isMenuOpen ? "translate-y-0" : "translate-y-0.75"}`}
+              className={`absolute left-0 top-1/2 h-px w-full bg-stone-825 transition-transform duration-150 motion-reduce:transition-none ${isMenuOpen ? "translate-y-0" : "translate-y-0.75"}`}
             />
           </div>
         </button>
@@ -177,12 +182,17 @@ function Header() {
                   href={link.href}
                   target={link.isExternal ? "_blank" : "_self"}
                   rel={link.isExternal ? "noopener noreferrer" : undefined}
+                  aria-label={
+                    link.isExternal
+                      ? `${link.label} (opens in a new tab)`
+                      : undefined
+                  }
                   aria-current={isActiveRoute(link.href) ? "page" : undefined}
                   data-active={isActiveRoute(link.href) ? "true" : undefined}
                   onClick={closeMenu}
                   className={`group flex flex-row items-center justify-between border-b border-paper-550 py-4 pl-4 pr-6 opacity-0 transition-[opacity,transform] duration-300 hover:border-paper-725 motion-reduce:delay-0 motion-reduce:transition-none ${isMenuOpen ? `translate-y-0 opacity-100 ${menuLinkDelayClasses[index] ?? "delay-700"}` : "translate-y-2 opacity-0 delay-0"} ${isActiveRoute(link.href) ? "bg-paper-300" : ""}`}
                 >
-                  <span className="text-xl transition-transform duration-150 group-hover:translate-x-1.5">
+                  <span className="text-xl transition-transform duration-150 motion-reduce:transition-none group-hover:translate-x-1.5">
                     {link.label}
                   </span>
 
@@ -194,7 +204,7 @@ function Header() {
                       width="68"
                       height="68"
                       viewBox="0 0.563 12.75 12.75"
-                      className="size-3 stroke-stone-475 group-hover:translate-x-1.5 group-hover:stroke-stone-975 group-hover:-translate-y-0.5 transition-all duration-150"
+                      className="size-3 stroke-stone-475 transition-all duration-150 motion-reduce:transition-none group-hover:translate-x-1.5 group-hover:stroke-stone-975 group-hover:-translate-y-0.5"
                     >
                       <path
                         d="M-0.6 6.597H11.793M5.597 12.793L11.793 6.597 5.597 0.4"
@@ -210,7 +220,7 @@ function Header() {
                       width="68"
                       height="68"
                       viewBox="0 0.563 12.75 12.75"
-                      className="size-3 stroke-stone-475 group-hover:stroke-stone-975 group-hover:translate-x-1.5 transition-all duration-150"
+                      className="size-3 stroke-stone-475 transition-all duration-150 motion-reduce:transition-none group-hover:stroke-stone-975 group-hover:translate-x-1.5"
                     >
                       <path
                         d="M-0.6 6.597H11.793M5.597 12.793L11.793 6.597 5.597 0.4"
@@ -244,7 +254,7 @@ function Header() {
                     width="68"
                     height="68"
                     viewBox="0 0.563 12.75 12.75"
-                    className="size-3 stroke-stone-475 group-hover:stroke-stone-975 group-hover:translate-x-1.5 transition-all duration-150"
+                    className="size-3 stroke-stone-475 transition-all duration-150 motion-reduce:transition-none group-hover:stroke-stone-975 group-hover:translate-x-1.5"
                   >
                     <path
                       d="M-0.6 6.597H11.793M5.597 12.793L11.793 6.597 5.597 0.4"
@@ -270,7 +280,7 @@ function Header() {
                     width="68"
                     height="68"
                     viewBox="0 0.563 12.75 12.75"
-                    className="size-3 stroke-paper-100 group-hover:stroke-stone-100 group-hover:translate-x-1.5 transition-all duration-150"
+                    className="size-3 stroke-paper-100 transition-all duration-150 motion-reduce:transition-none group-hover:stroke-stone-100 group-hover:translate-x-1.5"
                   >
                     <path
                       d="M-0.6 6.597H11.793M5.597 12.793L11.793 6.597 5.597 0.4"
